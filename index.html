@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05061a">
+  <title>Chúc Mừng Năm Mới 2027</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <h1 class="sr-only">Chúc Mừng Năm Mới 2027</h1>
+
+  <button type="button" id="open-letter">💌 Xem lời nhắn riêng</button>
+
+  <dialog id="letter" aria-labelledby="letter-title">
+    <!-- ✏️ SỬA LỜI NHẮN RIÊNG CỦA BẠN Ở ĐÂY -->
+    <h2 id="letter-title">Gửi người đẹp Thơ,</h2>
+    <p>Cảm ơn chị vì đã bên em 1 năm vừa qua. </p>
+    <p>Vậy là 1 năm đã trôi qua rùi, năm vừa qua có thật nhiều kỷ niệm vui và đáng nhớ. Điều làm em cảm thấy năm vừa qua đặc biệt hơn nữa là có chị Thơ, được gặp chị, nói chuyện, tâm sự và đi chơi cùng chị. Nhìn lại năm vừa qua, em có nhiều kỷ niệm quý giá với chị và khoảng thời gian vui vẻ, hạnh phúc của em đều có chị. Chúc chị năm mới, mọi việc đến với chị nhẹ nhàng, được đi đến nhiều nơi có cảnh đẹp, công việc thì hong có quá căng thẳng nè, luôn được mọi người quý mến và đặc biệt là có em quan tâm, yêu thương, chăm sóc, ủng hộ, support hết mìnhh!</p>
+    <p class="sign">Thương chị lắmmm ❤</p>
+    <!-- ✏️ HẾT PHẦN LỜI NHẮN -->
+    <form method="dialog">
+      <button>Đóng</button>
+    </form>
+  </dialog>
+
+  <script src="fireworks.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>

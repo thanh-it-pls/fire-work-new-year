@@ -1,0 +1,116 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #05061a linear-gradient(#05061a 0%, #0d0f33 55%, #221a55 76%, #0a0b26 100%);
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#sky {
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#scene {
+  pointer-events: none; /* chạm xuyên qua cảnh xuống bầu trời */
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: #3a2200;
+  background: linear-gradient(#fff0b0, #ffc13b);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 24px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 190, 60, .55);
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+#open-letter {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+#letter {
+  margin: auto;
+  width: min(90vw, 440px);
+  max-height: 85vh;
+  overflow: auto;
+  padding: 28px 24px;
+  text-align: center;
+  color: #4a2a10;
+  background: #fff8e7;
+  border: 3px solid #e8b343;
+  border-radius: 18px;
+  box-shadow: 0 0 40px rgba(255, 190, 60, .5);
+}
+
+#letter[open] {
+  animation: pop .35s ease-out;
+}
+
+#letter::backdrop {
+  background: rgba(3, 4, 20, .6);
+}
+
+#letter h2 {
+  font-family: Lobster, cursive;
+  font-weight: 400;
+  font-size: 1.8rem;
+  line-height: 1.5;
+  color: #b3261e;
+}
+
+#letter p {
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+#letter .sign {
+  font-family: Lobster, cursive;
+  font-size: 1.3rem;
+  color: #b3261e;
+}
+
+#letter form {
+  margin-top: 20px;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #letter[open] { animation: none; }
+}
