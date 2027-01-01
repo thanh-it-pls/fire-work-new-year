@@ -3,32 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#05061a">
-  <title>Chúc Mừng Năm Mới 2027</title>
+  <meta name="theme-color" content="#f4ebe0">
+  <title>Chúc Mừng Năm Mới Đinh Mùi 2027</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="sky" aria-hidden="true"></canvas>
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <h1 class="sr-only">Chúc Mừng Năm Mới 2027</h1>
+  <main id="stage">
+    <!-- Màn 1: bình minh Sài Gòn -->
+    <section class="scene" id="s-saigon" aria-label="Bình minh Sài Gòn">
+      <div class="art"></div>
+      <p class="paper story" aria-live="polite"></p>
+    </section>
 
-  <button type="button" id="open-letter">💌 Xem lời nhắn riêng</button>
+    <!-- Màn 2: bốn mùa Việt Nam -->
+    <section class="scene" id="s-seasons" aria-label="Bốn mùa Việt Nam">
+      <div class="art"></div>
+      <h2 class="title">Bốn mùa hoa nở rực rỡ, đẹp như Thơ</h2>
+      <div class="cards"></div>
+    </section>
 
-  <dialog id="letter" aria-labelledby="letter-title">
-    <!-- ✏️ SỬA LỜI NHẮN RIÊNG CỦA BẠN Ở ĐÂY -->
-    <h2 id="letter-title">Gửi người đẹp Thơ,</h2>
-    <p>Cảm ơn chị vì đã bên em 1 năm vừa qua. </p>
-    <p>Vậy là 1 năm đã trôi qua rùi, năm vừa qua có thật nhiều kỷ niệm vui và đáng nhớ. Điều làm em cảm thấy năm vừa qua đặc biệt hơn nữa là có chị Thơ, được gặp chị, nói chuyện, tâm sự và đi chơi cùng chị. Nhìn lại năm vừa qua, em có nhiều kỷ niệm quý giá với chị và khoảng thời gian vui vẻ, hạnh phúc của em đều có chị. Chúc chị năm mới, mọi việc đến với chị nhẹ nhàng, được đi đến nhiều nơi có cảnh đẹp, công việc thì hong có quá căng thẳng nè, luôn được mọi người quý mến và đặc biệt là có em quan tâm, yêu thương, chăm sóc, ủng hộ, support hết mìnhh!</p>
-    <p class="sign">Thương chị lắmmm ❤</p>
-    <!-- ✏️ HẾT PHẦN LỜI NHẮN -->
-    <form method="dialog">
-      <button>Đóng</button>
-    </form>
+    <!-- Màn 3: video kỷ niệm -->
+    <section class="scene" id="s-video" aria-label="Ảnh và video kỷ niệm">
+      <div class="art"></div>
+      <h2 class="title">Những ngày đáng nhớ</h2>
+      <div class="board">
+        <video muted playsinline preload="metadata"></video>
+        <div class="photos"></div>
+        <p class="caption"></p>
+      </div>
+      <div class="video-tools">
+        <button type="button" id="sound">🔇 Bật tiếng</button>
+        <button type="button" id="play-video" hidden>▶ Phát video</button>
+      </div>
+    </section>
+
+    <!-- Màn 4: chúc mừng năm mới -->
+    <section class="scene" id="s-newyear" aria-label="Chúc mừng năm mới">
+      <div class="art"></div>
+      <canvas id="ny-sky" aria-hidden="true"></canvas>
+      <canvas id="ny-scene" aria-hidden="true"></canvas>
+      <h1 class="sr-only">Chúc Mừng Năm Mới Đinh Mùi 2027</h1>
+    </section>
+
+    <!-- Màn 5: Cao Lãnh, Đồng Tháp -->
+    <section class="scene" id="s-dongthap" aria-label="Cao Lãnh, Đồng Tháp">
+      <div class="art"></div>
+      <div class="lixi">
+        <h2>Cao Lãnh – Đồng Tháp thân yêu</h2>
+        <div class="envelopes" aria-hidden="true"></div>
+        <p class="count" aria-live="polite"></p>
+        <button type="button" id="get-lixi">🧧 Nhận lì xì</button>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <nav class="controls" aria-label="Điều khiển">
+    <button type="button" id="prev" aria-label="Màn trước">‹</button>
+    <button type="button" id="pause" aria-label="Tạm dừng">❚❚</button>
+    <div class="dots"></div>
+    <button type="button" id="next" aria-label="Màn sau">›</button>
+    <button type="button" id="music-toggle" aria-label="Bật nhạc" aria-pressed="false">🔇</button>
+    <div class="progress"><i></i></div>
+  </nav>
+
+  <audio id="music" src="media/nhac.mp3" loop preload="auto"></audio>
+
+  <dialog id="intro" aria-label="Bắt đầu">
+    <button type="button" id="start" aria-label="Mở bao lì xì">
+      <span class="env-card"><b>Chúc Mừng Năm Mới</b><i>Đinh Mùi 2027</i></span>
+      <span class="env-pocket"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">Lộc</span>
+      <span class="env-hint">Chạm để mở lì xì</span>
+    </button>
   </dialog>
 
-  <script src="fireworks.js"></script>
-  <script src="scene.js"></script>
+  <dialog id="wish" aria-labelledby="wish-title">
+    <h2 id="wish-title"></h2>
+    <p id="wish-text"></p>
+    <form method="dialog"><button>Nhận lộc</button></form>
+  </dialog>
+
+  <script src="fx.js"></script>
+  <script src="newyear.js"></script>
+  <script src="paint.js"></script>
+  <script src="seasons.js"></script>
+  <script src="lixi.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
