@@ -4,7 +4,7 @@
 
   /* ✏️ CHỈNH THỜI GIAN VÀ NỘI DUNG Ở ĐÂY (đơn vị: giây) */
   const CONFIG = {
-    storyLineSeconds: 4.5,   // màn 1: mỗi câu chuyện
+    storyReadSeconds: 5,     // màn 1: gõ xong mỗi câu thì dừng chừng này để đọc
     seasonSeconds: 6,        // màn 2: mỗi mùa mở ra
     newYearSeconds: 15,      // màn 4
     story: [
@@ -18,15 +18,17 @@
     album: [
       { photos: [32, 1, 2], caption: 'Sinh nhật thật vui' },
       { photos: [3, 7, 6, 14], caption: 'Phố núi se lạnh' },
-      { photos: [4, 5, 31, 30], caption: 'Tuyết rơi, nắng cũng rơi' },
-      { photos: [29, 9, 11, 12], caption: 'Băng rừng lội suối' },
+      { photos: [4, 5], caption: 'Tuyết rơi, nắng cũng rơi' },
+      { photos: [37, 36, 30], caption: 'Rong ruổi miền núi cao' },
+      { photos: [29, 9, 11, 13], caption: 'Băng rừng lội suối' },
       { video: 'media/clip-1.mp4', caption: 'Những buổi chơi cười không ngớt' },
-      { photos: [16, 18, 22], caption: 'Biển gọi tên tụi mình' },
+      { photos: [16, 18, 22, 34], caption: 'Biển gọi tên tụi mình' },
       { photos: [19, 8, 15, 23], caption: 'Đi đâu cũng có nhau' },
       { video: 'media/clip-2.mp4', caption: 'Những chuyến đi cùng nhau' },
       { photos: [25, 26, 27, 28], caption: 'Ăn cùng nhau là vui nhất' },
       { photos: [20, 21, 24], caption: 'Mái nhà thứ hai' },
-      { photos: [17, 33, 10, 13], caption: 'Và còn thật nhiều kỷ niệm nữa…' },
+      { photos: [35, 10, 12], caption: 'Nắng xinh, hoa cũng xinh' },
+      { photos: [17, 33], caption: 'Và còn thật nhiều kỷ niệm nữa…' },
     ],
   };
 
@@ -35,12 +37,14 @@
   /* ---------- Màn 1 ---------- */
   const saigon = {
     el: $('#s-saigon'),
-    duration: CONFIG.story.length * CONFIG.storyLineSeconds,
+    duration: CONFIG.story.reduce((sum, line) => sum + line.length / 30 + CONFIG.storyReadSeconds, 0),
     draw() { PAINT.saigon($('.art', this.el)); },
-    enter() { this.draw(); FX.set(null); },
+    enter() { this.draw(); FX.set('hoa'); },
     tick(t) {
-      const i = Math.min(CONFIG.story.length - 1, Math.floor(t / CONFIG.storyLineSeconds));
-      const chars = Math.floor((t - i * CONFIG.storyLineSeconds) * 30); // hiệu ứng gõ chữ
+      let i = 0, start = 0; // câu dài được thời gian dài hơn
+      const lasts = n => CONFIG.story[n].length / 30 + CONFIG.storyReadSeconds;
+      while (i < CONFIG.story.length - 1 && t >= start + lasts(i)) start += lasts(i++);
+      const chars = Math.floor((t - start) * 30); // hiệu ứng gõ chữ
       const text = CONFIG.story[i].slice(0, chars);
       const box = $('.story', this.el);
       if (box.textContent !== text) box.textContent = text;
@@ -49,10 +53,10 @@
 
   /* ---------- Màn 2 ---------- */
   const SEASONS = [
-    { name: 'Xuân', desc: 'Sài Gòn vào xuân, phố hoa rực rỡ, mai vàng khoe sắc đón Tết.', art: 'spring', fx: 'dao' },
-    { name: 'Hạ', desc: 'Hè về Kỳ Co, biển xanh cát trắng, nắng vàng rực rỡ miền Trung.', art: 'summer', fx: 'sun' },
-    { name: 'Thu', desc: 'Thu về Hà Giang, lúa vàng trên ruộng bậc thang, hoa tam giác mạch nở bên sườn núi.', art: 'autumn', fx: 'leaves' },
-    { name: 'Đông', desc: 'Đà Lạt se lạnh, đồi thông, sương mờ và hoa dã quỳ.', art: 'winter', fx: 'mist' },
+    { name: 'Xuân', desc: 'Sài Gòn vào xuân, phố hoa rực rỡ, cũng là lần đầu gặp gỡ.', art: 'spring', fx: 'dao' },
+    { name: 'Hạ', desc: 'Hè về Kỳ Co, biển xanh cát trắng, lòng dập dìu sóng.', art: 'summer', fx: 'sun' },
+    { name: 'Thu', desc: 'Thu về Hà Giang, nỗi nhớ chìm trong sương khói mơ màng.', art: 'autumn', fx: 'leaves' },
+    { name: 'Đông', desc: 'Đà Lạt se lạnh, nhưng thật ấm áp vì được ở bên cạnh nhau.', art: 'winter', fx: 'mist' },
   ];
   const cards = SEASONS.map((s, i) => {
     const card = document.createElement('button');

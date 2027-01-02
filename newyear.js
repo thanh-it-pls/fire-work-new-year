@@ -300,6 +300,7 @@
 
   /* ---------- dựng cảnh ---------- */
   function build() {
+    if (!window.PAINT) return; // font tải xong trước paint.js thì đợi lúc vào màn
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = scene.clientWidth;
     height = scene.clientHeight;

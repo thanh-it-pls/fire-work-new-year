@@ -12,6 +12,8 @@
     petals: { rate: 12, colors: ['#f27b9b', '#ffb3c6', '#f6c431'], size: [4, 8], vy: [40, 80], sway: 35 },
     // Xuân: hoa đào rơi, lẫn cánh rời
     dao: { rate: 11, colors: ['#ff8fb0', '#ffadc6', '#f76c97', '#ffd0de'], size: [6, 13], vy: [38, 75], sway: 40 },
+    // Màn đầu: hoa rơi thật chậm
+    hoa: { kind: 'dao', rate: 5, colors: ['#ff8fb0', '#ffadc6', '#f76c97', '#ffd0de'], size: [7, 14], vy: [16, 34], sway: 26 },
     // Hạ: tia nắng, đốm sáng lấp lánh bay lên
     sun: { rate: 8, colors: ['#fff6b8', '#ffe066', '#ffffff'], size: [4, 11], vy: [-42, -12], sway: 14 },
     // Thu: lá vàng, lá đỏ chao lượn
@@ -39,7 +41,7 @@
     drops.push({
       x: rand(0, width), y: y ?? (vy > 0 ? -12 : height + (m.size[1] > 20 ? 30 : 12)), vy,
       size: rand(...m.size), color: pick(m.colors), sway: m.sway,
-      phase: rand(0, 6.3), spin: rand(-3, 3), kind: mode, whole: Math.random() < (mode === 'sun' ? .4 : .3),
+      phase: rand(0, 6.3), spin: rand(-3, 3), kind: m.kind || mode, whole: Math.random() < (mode === 'sun' ? .4 : .3),
     });
   }
 
@@ -174,7 +176,7 @@
     ambient(calm ? 0 : now / 1000, Math.min(1, (now - since) / 900));
     drops = drops.filter(p => p.y > -40 && p.y < height + 40);
     for (const p of drops) {
-      p.phase += dt * 2;
+      p.phase += dt * (mode === 'hoa' ? .9 : 2); // màn đầu lật cánh chậm rãi
       p.y += p.vy * dt;
       p.x += Math.sin(p.phase) * p.sway * dt;
       draw(p, dt);
