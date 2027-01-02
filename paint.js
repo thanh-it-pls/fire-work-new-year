@@ -792,45 +792,144 @@
     line(`M${x + ww / 2} ${y + 1}V${y + hh}`, '#8a4a2c', 1);
   }
 
-  function nightHouse(x, ground, w, h) {
-    const top = ground - h;
-    const wall = pick([['#6a5796', '#3b3370'], ['#7b5a86', '#46336a'], ['#55699c', '#2e3a6c'], ['#8a6478', '#4a3660']]);
-    path(`M${x} ${ground}Q${x + rnd(-3, 3)} ${ground - h / 2} ${x + 2} ${top}Q${x + w / 2} ${top - rnd(0, 4)} ${x + w - 2} ${top}Q${x + w + rnd(-3, 3)} ${ground - h / 2} ${x + w} ${ground}Z`,
-      linear(0, top, 0, ground, [[0, wall[0]], [1, wall[1]]]));
-    const roof = `M${x - 9} ${top + 4}Q${x + 6} ${top - 3} ${x + w * 0.24} ${top - rnd(16, 26)}Q${x + w / 2} ${top - rnd(14, 22)} ${x + w * 0.76} ${top - rnd(16, 26)}Q${x + w - 6} ${top - 3} ${x + w + 9} ${top + 4}Q${x + w / 2} ${top - 5} ${x - 9} ${top + 4}Z`;
-    path(roof, linear(0, top - 24, 0, top + 4, [[0, pick(['#a4566a', '#8d4f7c', '#5f5a92'])], [1, '#3a2450']]));
-    line(roof, '#2c1c40', 1.4, 0.8);
-    line(`M${x + w * 0.24} ${top - 19}Q${x + w / 2} ${top - 17} ${x + w * 0.76} ${top - 19}`, '#f0a8a0', 1.8, 0.6);
-    for (let y = top + 11; y < ground - 18; y += 22) {
-      for (let wx = x + 8; wx < x + w - 14; wx += 18) if (rnd() > 0.42) warmWindow(wx, y, 8, 12);
+  // ô cửa sổ sáng đèn theo lưới, thưa ngẫu nhiên
+  function litGrid(x0, y0, x1, y1, dx, dy, ww, hh, share = 0.45) {
+    for (let y = y0; y < y1 - hh; y += dy) {
+      for (let x = x0; x < x1 - ww; x += dx) {
+        if (rnd() > share) continue;
+        c.fillStyle = pick(['#ffe6a6', '#ffd27a', '#fff3cf', '#bfe4ff']);
+        c.globalAlpha = rnd(0.55, 0.95);
+        c.fillRect(x, y, ww, hh);
+      }
+    }
+    c.globalAlpha = 1;
+  }
+
+  // dãy cao ốc phía xa: xanh mờ trong sương đêm
+  function farTowers(w, hz) {
+    for (let x = -20; x < w;) {
+      const bw = rnd(30, 70), h = rnd(80, 200), top = hz - h;
+      const body = `M${x} ${hz}V${top + 6}Q${x + bw / 2} ${top - rnd(0, 10)} ${x + bw} ${top + 6}V${hz}Z`;
+      path(body, linear(0, top, 0, hz, [[0, pick(['#5a63ad', '#6a66a8', '#4f70ac'])], [1, '#8d6f9e']]));
+      litGrid(x + 5, top + 14, x + bw - 3, hz - 20, 9, 12, 3.5, 5, 0.3);
+      x += bw + rnd(-4, 22);
+    }
+  }
+
+  // Bitexco: búp sen kính, sân đỗ trực thăng chìa ra
+  function nightBitexco(x, hz, k) {
+    c.save();
+    c.translate(x, hz);
+    c.scale(k, k);
+    soft(0, -230, 190, '120,170,255', 0.2, 1.4);
+    const body = 'M-52 0C-66 -150 -64 -300 -22 -420Q-4 -468 22 -492C52 -396 66 -210 52 0Z';
+    path(body, linear(-60, 0, 60, 0, [[0, '#1f2f6e'], [0.3, '#3f6aab'], [0.52, '#8fc4e0'], [0.66, '#4d7fba'], [1, '#24346f']]));
+    c.save();
+    c.clip(new Path2D(body));
+    for (let y = -14; y > -495; y -= 13) line(`M-70 ${y}Q0 ${y + 9} 70 ${y}`, '#16245a', 1.6, 0.55);
+    litGrid(-60, -440, 60, -10, 10, 13, 5.5, 5, 0.42);
+    for (const o of [-34, -8, 20, 40]) line(`M${o} 0Q${o - 12} -260 ${o * 0.2 + 12} -480`, '#cfe9ff', 1.1, 0.4);
+    c.restore();
+    line(body, '#d9eaff', 2, 0.65);
+    path('M48 -300Q80 -318 108 -322L108 -312Q82 -300 52 -280Z', '#3a5796');
+    dab(92, -322, 52, 11, 0, linear(40, -333, 144, -311, [[0, '#eef5ff'], [1, '#8ea6d8']]));
+    line('M44 -317Q92 -307 142 -320', '#2a3a74', 3);
+    for (let i = 0; i < 9; i++) soft(48 + i * 11, -314 + Math.sin(i / 8 * 3.14) * 6, 5, '255,214,140', 0.95);
+    soft(22, -494, 14, '255,120,120', 0.95);
+    c.restore();
+  }
+
+  // Landmark 81: bó tre nhiều tầng giật cấp
+  function nightLandmark(x, hz, k) {
+    c.save();
+    c.translate(x, hz);
+    c.scale(k, k);
+    soft(0, -260, 200, '170,140,255', 0.2, 1.5);
+    [250, 330, 410, 490, 445, 360, 280].forEach((h, i) => {
+      const bx = -73 + i * 21;
+      path(`M${bx} 0V${-h + 8}L${bx + 10} ${-h - 4}L${bx + 20} ${-h + 8}V0Z`, linear(bx, 0, bx + 20, 0, [[0, '#26366f'], [0.5, i % 2 ? '#7fb2d8' : '#5a86bd'], [1, '#2c3d7a']]));
+      for (let y = -12; y > -h; y -= 12) line(`M${bx} ${y}h20`, '#16245a', 1.2, 0.5);
+      litGrid(bx + 3, -h + 12, bx + 19, -12, 8, 12, 4, 5, 0.4);
+      line(`M${bx + 1} ${-h + 8}L${bx + 10} ${-h - 4}L${bx + 19} ${-h + 8}`, '#ffe2a0', 2.4, 0.95);
+    });
+    path('M-7 -492L0 -600L7 -492Z', linear(-7, 0, 7, 0, [[0, '#6a86bd'], [0.5, '#eef6ff'], [1, '#6a86bd']]));
+    soft(0, -600, 18, '255,250,225', 0.95);
+    c.restore();
+  }
+
+  // Trụ sở UBND: tường vàng, mái ngói đỏ, tháp đồng hồ và cờ
+  function cityHall(x, hz, k) {
+    const wall = linear(0, -130, 0, 0, [[0, '#f9dc96'], [1, '#d99a5c']]);
+    const roof = linear(0, -170, 0, -90, [[0, '#d8634a'], [1, '#86303f']]);
+    const trim = '#fff1c6';
+    const arches = (x0, x1, y, step, ww, hh) => { for (let ax = x0; ax <= x1; ax += step) warmWindow(ax - ww / 2, y, ww, hh); };
+    c.save();
+    c.translate(x, hz);
+    c.scale(k, k);
+    soft(0, -80, 230, '255,190,110', 0.42, 0.6);
+    for (const side of [-1, 1]) { // hai cánh và hai chái mái cao
+      const wing = side * 140;
+      path(`M${wing - 74} 0V-76H${wing + 74}V0Z`, wall);
+      path(`M${wing - 80} -74L${wing - 66} -98H${wing + 66}L${wing + 80} -74Z`, roof);
+      arches(wing - 52, wing + 52, -66, 26, 11, 22);
+      arches(wing - 52, wing + 52, -32, 26, 11, 26);
+      line(`M${wing - 76} -76h152M${wing - 76} -38h152`, trim, 3);
+      const end = side * 84;
+      path(`M${end - 24} 0V-106H${end + 24}V0Z`, wall);
+      path(`M${end - 30} -104Q${end - 18} -124 ${end - 13} -150H${end + 13}Q${end + 18} -124 ${end + 30} -104Z`, roof);
+      arches(end, end, -94, 20, 14, 24);
+      arches(end - 10, end + 10, -54, 20, 10, 22);
+      line(`M${end} -150v-12M${end - 28} -106h56`, trim, 3);
+    }
+    path('M-62 0V-118H62V0Z', wall);
+    path('M-68 -116L0 -146L68 -116Z', trim);
+    path('M-56 -119L0 -139L56 -119Z', '#d9a05e');
+    arches(-40, 40, -104, 20, 11, 28);
+    arches(-40, 40, -64, 20, 11, 26);
+    path('M-14 0V-26Q0 -44 14 -26V0Z', '#6e3a34');
+    line('M-64 -118h128M-64 -70h128M-64 -32h128', trim, 3);
+    // tháp đồng hồ
+    path('M-20 -138V-200H20V-138Z', wall);
+    path('M-15 -198V-232H15V-198Z', wall);
+    path('M-19 -230Q-10 -246 0 -266Q10 -246 19 -230Z', roof);
+    line('M-24 -200h48M-19 -230h38', trim, 3.5);
+    dab(0, -176, 13, 13, 0, '#fff8de');
+    line('M0 -176v-9M0 -176l7 4', '#6a3a30', 1.8);
+    arches(0, 0, -224, 20, 10, 22);
+    line('M0 -264v-42', '#f3dfb8', 2);
+    path('M1 -306Q17 -311 33 -304V-284Q17 -291 1 -286Z', '#e02f2f');
+    path('M16 -303l2.2 5h5l-4 3.4l1.6 5.4l-4.8 -3.2l-4.8 3.2l1.6 -5.4l-4 -3.4h5z', '#ffd83a');
+    c.restore();
+  }
+
+  // bờ sông: kè đá, lan can và đèn đường
+  function quay(w, hz) {
+    c.fillStyle = linear(0, hz - 14, 0, hz, [[0, '#7a6594'], [1, '#3a2d62']]);
+    c.fillRect(0, hz - 12, w, 12);
+    line(`M0 ${hz - 12}H${w}`, '#f3c7b0', 2, 0.7);
+    for (let x = 18; x < w; x += 62) {
+      line(`M${x} ${hz - 12}v-20`, '#2c1f4a', 2.6);
+      soft(x, hz - 35, 16, '255,200,120', 0.75);
+      dab(x, hz - 35, 3.4, 4.2, 0, '#fff0c0');
     }
   }
 
   function nightCity(w, hz) {
-    const k = Math.min(1, w / 760);
-    for (let x = 0; x < w + 60; x += 44) foliage(x + rnd(-14, 14), hz - 62 + rnd(-16, 14), rnd(30, 50), 238, 30, 29, 0.8, 5);
-    haze(w / 2, hz - 30, w * 0.75, 38, '226,146,168', 0.45);
-    tinted('rgba(46,34,104,.44)', () => {
-      c.save();
-      c.translate(0, hz - GROUND);
-      bitexco(w * 0.29, k * 0.74);
-      landmark(w * 0.74, k * 0.74);
-      c.restore();
-    });
-    for (const [fx, top, count] of [[0.29, 300, 36], [0.74, 320, 46]]) {
-      for (let i = 0; i < count; i++) {
-        const x = w * fx + rnd(-30, 30) * k, y = hz - rnd(20, top) * k * 0.74;
-        soft(x, y, 5, '255,206,130', 0.7);
-        dab(x, y, 1.6, 2.2, 0, '#ffe9b0');
-      }
+    const k = Math.max(0.58, Math.min(1, w / 1450));
+    haze(w / 2, hz - 60, w * 0.75, 110, '214,128,170', 0.4);
+    farTowers(w, hz);
+    haze(w / 2, hz - 30, w * 0.75, 46, '226,146,168', 0.5);
+    nightBitexco(w * (w < 700 ? 0.17 : 0.255), hz, k * 0.86);
+    nightLandmark(w * 0.85, hz, k * 0.76);
+    cityHall(w * (w < 700 ? 0.5 : 0.62), hz - 8, k);
+    // hàng cây xanh bo tròn, được đèn phố hắt sáng
+    for (let x = -10; x < w + 40; x += 46) {
+      const tx = x + rnd(-14, 14), r = rnd(17, 30) * Math.max(0.75, k);
+      foliage(tx, hz - 14 - r * 0.5, r, rnd(150, 185), 38, 30, 1.2, 4.4);
+      soft(tx + r * 0.2, hz - 16, r * 0.8, '255,196,110', 0.2, 0.6);
     }
-    for (let x = -14; x < w;) {
-      const bw = rnd(36, 72);
-      nightHouse(x, hz, bw, rnd(24, 62));
-      x += bw + rnd(2, 16);
-    }
-    for (let x = 0; x < w + 40; x += 58) foliage(x + rnd(-22, 22), hz - 3, rnd(14, 28), rnd(188, 226), 34, 22, 1, 4);
-    haze(w / 2, hz, w * 0.75, 12, '255,170,130', 0.5);
+    quay(w, hz);
+    haze(w / 2, hz, w * 0.75, 12, '255,170,130', 0.4);
   }
 
   // sen tiền cảnh dưới ánh đêm

@@ -49,7 +49,7 @@
 
   /* ---------- Màn 2 ---------- */
   const SEASONS = [
-    { name: 'Xuân', desc: 'Sài Gòn vào xuân, phố hoa rực rỡ, mai vàng khoe sắc đón Tết.', art: 'spring', fx: 'petals' },
+    { name: 'Xuân', desc: 'Sài Gòn vào xuân, phố hoa rực rỡ, mai vàng khoe sắc đón Tết.', art: 'spring', fx: 'dao' },
     { name: 'Hạ', desc: 'Hè về Kỳ Co, biển xanh cát trắng, nắng vàng rực rỡ miền Trung.', art: 'summer', fx: 'sun' },
     { name: 'Thu', desc: 'Thu về Hà Giang, lúa vàng trên ruộng bậc thang, hoa tam giác mạch nở bên sườn núi.', art: 'autumn', fx: 'leaves' },
     { name: 'Đông', desc: 'Đà Lạt se lạnh, đồi thông, sương mờ và hoa dã quỳ.', art: 'winter', fx: 'mist' },
