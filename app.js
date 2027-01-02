@@ -54,7 +54,7 @@
   /* ---------- Màn 2 ---------- */
   const SEASONS = [
     { name: 'Xuân', desc: 'Sài Gòn vào xuân, phố hoa rực rỡ, cũng là lần đầu gặp gỡ.', art: 'spring', fx: 'dao' },
-    { name: 'Hạ', desc: 'Hè về Kỳ Co, biển xanh cát trắng, lòng dập dìu sóng.', art: 'summer', fx: 'sun' },
+    { name: 'Hạ', desc: 'Hè về Kỳ Co, biển xanh cát trắng, lòng dập dìu cơn sóng vỗ.', art: 'summer', fx: 'sun' },
     { name: 'Thu', desc: 'Thu về Hà Giang, nỗi nhớ chìm trong sương khói mơ màng.', art: 'autumn', fx: 'leaves' },
     { name: 'Đông', desc: 'Đà Lạt se lạnh, nhưng thật ấm áp vì được ở bên cạnh nhau.', art: 'winter', fx: 'mist' },
   ];
