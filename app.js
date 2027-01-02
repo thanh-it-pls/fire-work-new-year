@@ -21,6 +21,7 @@
       { photos: [4, 5], caption: 'Tuyết rơi, nắng cũng rơi' },
       { photos: [37, 36, 30], caption: 'Rong ruổi miền núi cao' },
       { photos: [29, 9, 11, 13], caption: 'Băng rừng lội suối' },
+      { photos: [38, 39, 40, 41], caption: 'Cát Tiên xanh mát' },
       { video: 'media/clip-1.mp4', caption: 'Những buổi chơi cười không ngớt' },
       { photos: [16, 18, 22, 34], caption: 'Biển gọi tên tụi mình' },
       { photos: [19, 8, 15, 23], caption: 'Đi đâu cũng có nhau' },
@@ -28,7 +29,7 @@
       { photos: [25, 26, 27, 28], caption: 'Ăn cùng nhau là vui nhất' },
       { photos: [20, 21, 24], caption: 'Mái nhà thứ hai' },
       { photos: [35, 10, 12], caption: 'Nắng xinh, hoa cũng xinh' },
-      { photos: [17, 33], caption: 'Và còn thật nhiều kỷ niệm nữa…' },
+      { photos: [17, 33, 42, 43], caption: 'Và còn thật nhiều kỷ niệm nữa…' },
     ],
   };
 
